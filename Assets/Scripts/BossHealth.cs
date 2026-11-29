@@ -1,34 +1,36 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BossHealth : MonoBehaviour
 {
-    [SerializeField] float hitPoints = 5000f;
+    public float maxHealth = 1000f;
+    public float currentHealth;
 
-    bool isDead = false;
-    Collider enemyColl;
+    public Slider healthBar;
 
-    public void  TakeDamage(float damageAmount)
+    void Start()
     {
-        hitPoints -= damageAmount;
+        currentHealth = maxHealth;
+
+        healthBar.maxValue = maxHealth;
+        healthBar.value = currentHealth;
     }
 
-    void Awake()
+    public void TakeDamage(float damage)
     {
-        enemyColl = GetComponent<Collider>();
-    }
+        currentHealth -= damage;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
-    public bool IsDead()
-    {
-        return isDead;
-    }
+        healthBar.value = currentHealth;
 
-    private void Update()
-    {
-        if (hitPoints <= 0 && !isDead)
+        if (currentHealth <= 0)
         {
-            isDead = true;
-            enemyColl.enabled = false;
-            Destroy(gameObject);
+            Die();
         }
+    }
+
+    void Die()
+    {
+        Destroy(gameObject);
     }
 }

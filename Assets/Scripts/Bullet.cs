@@ -14,13 +14,20 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-
         if (other.CompareTag("Enemy"))
         {
             other.GetComponent<EnemyHealth>().TakeDamage(damageValue);
             if (destroyOnHit)
                 Destroy(gameObject);
         }
+
+        else if (other.CompareTag("Boss"))
+        {
+            other.GetComponent<BossHealth>().TakeDamage(damageValue);
+            if (destroyOnHit)
+                Destroy(gameObject);
+        }
+
         else if (other.CompareTag("Untagged"))
         {
             Destroy(gameObject);
