@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -11,6 +10,8 @@ public class WeaponFire : MonoBehaviour
     [SerializeField] private float FireRate = 0.5f;
     [SerializeField] private float ShootCooldown = 0.5f;
     [SerializeField] private bool HoldToShoot = false;
+    [SerializeField] private GameObject MuzzleFlashPrefab;
+    [SerializeField] private float MuzzleFlashDuration = 0.2f;
 
     private float NextFireTime = 0f;
 
@@ -40,6 +41,19 @@ public class WeaponFire : MonoBehaviour
         }
     }
 
+    private void SpawnMuzzleFlash()
+    {
+        if (MuzzleFlashPrefab != null && FirePoint != null)
+        {
+            GameObject muzzleFlash = Instantiate(
+                MuzzleFlashPrefab,
+                FirePoint.position,
+                FirePoint.rotation
+            );
+            Destroy(muzzleFlash, MuzzleFlashDuration);
+        }
+    }
+
     private void Shoot()
     {
         if (Time.time < NextFireTime)
@@ -55,6 +69,8 @@ public class WeaponFire : MonoBehaviour
             FirePoint.position,
             FirePoint.rotation
         );
+
+        SpawnMuzzleFlash();
 
         if (newBullet.TryGetComponent(out Rigidbody rb))
         {
