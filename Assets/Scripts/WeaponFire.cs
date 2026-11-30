@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -15,10 +16,12 @@ public class WeaponFire : MonoBehaviour
 
     private InputAction shootAction;
 
-    private void Start()
+    private void OnEnable()
     {
         shootAction = InputSystem.actions.FindAction("Attack");
-        shootAction.started += OnAttackButtonPressed;
+
+        if (shootAction != null)
+            shootAction.started += OnAttackButtonPressed;
     }
 
     private void Update()
@@ -42,17 +45,27 @@ public class WeaponFire : MonoBehaviour
         if (Time.time < NextFireTime)
             return;
 
+        if (FirePoint == null || BulletPrefab == null)
+            return;
+
         NextFireTime = Time.time + ShootCooldown + FireRate;
 
-        GameObject newBullet = Instantiate(BulletPrefab, FirePoint.position, FirePoint.rotation);
+        GameObject newBullet = Instantiate(
+            BulletPrefab,
+            FirePoint.position,
+            FirePoint.rotation
+        );
 
         if (newBullet.TryGetComponent(out Rigidbody rb))
         {
-            rb.AddForce(ShootForce * FirePoint.forward * Time.fixedDeltaTime, ForceMode.Impulse);
+            rb.AddForce(
+                ShootForce * FirePoint.forward * Time.fixedDeltaTime,
+                ForceMode.Impulse
+            );
         }
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         if (shootAction != null)
             shootAction.started -= OnAttackButtonPressed;

@@ -5,7 +5,6 @@ using UnityEngine.UI;
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] float hitPoints = 100f;
-    [SerializeField] Slider healthBar;
 
     bool isDead = false;
     Collider playerColl;
@@ -13,9 +12,6 @@ public class PlayerHealth : MonoBehaviour
     void Awake()
     {
         playerColl = GetComponent<Collider>();
-
-        healthBar.maxValue = hitPoints;
-        healthBar.value = hitPoints;
     }
 
     public void TakeDamage(float damageAmount)
@@ -23,8 +19,6 @@ public class PlayerHealth : MonoBehaviour
         if (isDead) return;
 
         hitPoints -= damageAmount;
-
-        healthBar.value = hitPoints;
     }
 
     public bool IsDead()
