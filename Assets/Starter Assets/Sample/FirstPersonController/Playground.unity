@@ -387,6 +387,14 @@ PrefabInstance:
       value: Weapons
       objectReference: {fileID: 0}
     - target: {fileID: 7206850095572427030, guid: 7af2c868c41959f4f86c4983f324db80, type: 3}
+      propertyPath: FireRate
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7206850095572427030, guid: 7af2c868c41959f4f86c4983f324db80, type: 3}
+      propertyPath: ammoType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7206850095572427030, guid: 7af2c868c41959f4f86c4983f324db80, type: 3}
       propertyPath: FirePoint
       value: 
       objectReference: {fileID: 1562956148}
@@ -1193,8 +1201,8 @@ MonoBehaviour:
   ShootForce: 3000
   BulletPrefab: {fileID: 3855234734885796649, guid: 33e6d6915eb03a747bba3a2bac29b5f5, type: 3}
   FireRate: 0.5
-  ShootCooldown: 0.3
   HoldToShoot: 1
+  ammoType: 0
   MuzzleFlashPrefab: {fileID: 100006, guid: 30b4cc2728d8cec499fad63ba93785a4, type: 3}
   MuzzleFlashDuration: 0.1
 --- !u!1 &225530910
@@ -4564,7 +4572,7 @@ GameObject:
   - component: {fileID: 748459215}
   m_Layer: 0
   m_Name: WeaponInventory
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7611,7 +7619,7 @@ Transform:
   m_GameObject: {fileID: 1081950777}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0.00022477626, y: -0.01109, z: 0.00065}
+  m_LocalPosition: {x: -0.00022477626, y: -0.01171, z: 0.00071}
   m_LocalScale: {x: 0.01, y: 0.010000002, z: 0.010000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18371,9 +18379,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 748459214}
     m_Modifications:
+    - target: {fileID: 333435547505902559, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2055358500421587048, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: FireRate
       value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055358500421587048, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
+      propertyPath: ammoType
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2055358500421587048, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: MuzzleFlashPrefab
@@ -18465,7 +18481,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8372453273133552639, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8372453273133552639, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18473,7 +18489,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8372453273133552639, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.208
+      value: -1.239
       objectReference: {fileID: 0}
     - target: {fileID: 8372453273133552639, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: m_LocalRotation.w
@@ -18824,6 +18840,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5393215578589016642, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 5393215578589016655, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_CastShadows
       value: 0
@@ -18917,6 +18937,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5393215579111688478}
+    - targetCorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5393215579111688483}
   m_SourcePrefab: {fileID: 100100000, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
 --- !u!114 &5393215579111688472 stripped
 MonoBehaviour:
@@ -18955,6 +18978,25 @@ MonoBehaviour:
   hitPoints: 100
   currentHealth: 0
   healthBar: {fileID: 1365546134}
+--- !u!114 &5393215579111688483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099083074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad03a1b90b56f744b8333d9e0751dd40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ammo
+  ammoSlots:
+  - ammoType: 0
+    ammoAmount: 999
+  - ammoType: 1
+    ammoAmount: 9999
+  - ammoType: 2
+    ammoAmount: 99
 --- !u!1001 &7288094137546172433
 PrefabInstance:
   m_ObjectHideFlags: 0

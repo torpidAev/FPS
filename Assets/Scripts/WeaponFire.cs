@@ -1,6 +1,6 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
 public class WeaponFire : MonoBehaviour
 {
@@ -8,14 +8,27 @@ public class WeaponFire : MonoBehaviour
     [SerializeField] private float ShootForce;
     [SerializeField] private GameObject BulletPrefab;
     [SerializeField] private float FireRate = 0.5f;
-    [SerializeField] private float ShootCooldown = 0.5f;
     [SerializeField] private bool HoldToShoot = false;
+
+    [SerializeField] private AmmoType ammoType;
+    private Ammo ammo;
+
     [SerializeField] private GameObject MuzzleFlashPrefab;
     [SerializeField] private float MuzzleFlashDuration = 0.2f;
 
     private float NextFireTime = 0f;
 
     private InputAction shootAction;
+
+    private void Awake()
+    {
+        ammo = GetComponentInParent<Ammo>();
+
+        if (ammo == null)
+        {
+
+        }
+    }
 
     private void OnEnable()
     {
@@ -50,6 +63,7 @@ public class WeaponFire : MonoBehaviour
                 FirePoint.position,
                 FirePoint.rotation
             );
+
             Destroy(muzzleFlash, MuzzleFlashDuration);
         }
     }
@@ -59,10 +73,15 @@ public class WeaponFire : MonoBehaviour
         if (Time.time < NextFireTime)
             return;
 
-        if (FirePoint == null || BulletPrefab == null)
+        if (FirePoint == null || BulletPrefab == null || ammo == null)
             return;
 
-        NextFireTime = Time.time + ShootCooldown + FireRate;
+        if (ammo.GetCurrentAmmo(ammoType) <= 0)
+        {
+            return;
+        }
+
+        NextFireTime = Time.time + FireRate;
 
         GameObject newBullet = Instantiate(
             BulletPrefab,
@@ -70,15 +89,22 @@ public class WeaponFire : MonoBehaviour
             FirePoint.rotation
         );
 
-        SpawnMuzzleFlash();
-
         if (newBullet.TryGetComponent(out Rigidbody rb))
         {
             rb.AddForce(
-                ShootForce * FirePoint.forward * Time.fixedDeltaTime,
-                ForceMode.Impulse
-            );
+            ShootForce * FirePoint.forward * Time.fixedDeltaTime,
+            ForceMode.Impulse
+          );
         }
+        else
+        {
+            Destroy(newBullet);
+            return;
+        }
+
+        SpawnMuzzleFlash();
+
+        ammo.ReduceCurrentAmmo(ammoType);
     }
 
     private void OnDisable()
