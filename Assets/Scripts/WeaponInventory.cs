@@ -17,8 +17,6 @@ public class WeaponInventory : MonoBehaviour
         if (Keyboard.current != null &&
             Keyboard.current.qKey.wasPressedThisFrame)
         {
-            Debug.Log("Q PRESSED - Frame: " + Time.frameCount);
-
             NextWeapon();
         }
     }
@@ -28,19 +26,14 @@ public class WeaponInventory : MonoBehaviour
         if (index < 0 || index >= weapons.Length)
             return;
 
-        // Disable all weapons
         for (int i = 0; i < weapons.Length; i++)
         {
             weapons[i].SetActive(false);
         }
 
-        // Enable selected weapon
         weapons[index].SetActive(true);
 
         currentWeaponIndex = index;
-
-        Debug.Log("Equipped: " + weapons[index].name);
-        Debug.Log("Active: " + weapons[index].activeSelf);
     }
 
     void NextWeapon()
@@ -49,8 +42,6 @@ public class WeaponInventory : MonoBehaviour
             return;
 
         int nextIndex = (currentWeaponIndex + 1) % weapons.Length;
-
-        Debug.Log("Switching to index: " + nextIndex);
 
         EquipWeapon(nextIndex);
     }
