@@ -18360,6 +18360,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 748459214}
     m_Modifications:
     - target: {fileID: 2055358500421587048, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
+      propertyPath: FireRate
+      value: 0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055358500421587048, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: MuzzleFlashPrefab
       value: 
       objectReference: {fileID: 100000, guid: 03a4a1935a9f4454c861dfa0aa6df562, type: 3}
