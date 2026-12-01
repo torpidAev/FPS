@@ -214,7 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   hitPoints: 200
   deathEffectPrefab: {fileID: 100004, guid: b46890100828db6429ff69c322b45893, type: 3}
-  deathEffectDuration: 1
+  deathEffectDuration: 4
 --- !u!114 &-5432344722608791742
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -30,7 +30,7 @@ MonoBehaviour:
     m_Value: 65472
   tint:
     m_OverrideState: 1
-    m_Value: {r: 0.3490566, g: 0.09714311, b: 0.09894253, a: 1}
+    m_Value: {r: 0.7132075, g: 0.5261587, b: 0.5261587, a: 1}
   highQualityFiltering:
     m_OverrideState: 0
     m_Value: 0
