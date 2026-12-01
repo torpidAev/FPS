@@ -18992,11 +18992,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ammo
   ammoSlots:
   - ammoType: 0
-    ammoAmount: 999
+    ammoAmount: 9999
   - ammoType: 1
     ammoAmount: 9999
   - ammoType: 2
-    ammoAmount: 99
+    ammoAmount: 9999
 --- !u!1001 &7288094137546172433
 PrefabInstance:
   m_ObjectHideFlags: 0
