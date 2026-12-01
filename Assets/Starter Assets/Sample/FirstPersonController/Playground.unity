@@ -395,6 +395,10 @@ PrefabInstance:
       value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 7206850095572427030, guid: 7af2c868c41959f4f86c4983f324db80, type: 3}
+      propertyPath: HoldToShoot
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7206850095572427030, guid: 7af2c868c41959f4f86c4983f324db80, type: 3}
       propertyPath: BulletPrefab
       value: 
       objectReference: {fileID: 6541947373987690335, guid: f3d700e87d67b574eb80c9f675fba234, type: 3}
@@ -1189,8 +1193,8 @@ MonoBehaviour:
   ShootForce: 3000
   BulletPrefab: {fileID: 3855234734885796649, guid: 33e6d6915eb03a747bba3a2bac29b5f5, type: 3}
   FireRate: 0.5
-  ShootCooldown: 0.5
-  HoldToShoot: 0
+  ShootCooldown: 0.3
+  HoldToShoot: 1
   MuzzleFlashPrefab: {fileID: 100006, guid: 30b4cc2728d8cec499fad63ba93785a4, type: 3}
   MuzzleFlashDuration: 0.1
 --- !u!1 &225530910
@@ -18369,7 +18373,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2055358500421587048, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: FireRate
-      value: 0.03
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 2055358500421587048, guid: 0404f7e7a8098f4468f89dea20a29522, type: 3}
       propertyPath: MuzzleFlashPrefab

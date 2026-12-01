@@ -203,7 +203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d817731134c2e68478c2a41df8ca9e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  hitPoints: 100
+  hitPoints: 50
   deathEffectPrefab: {fileID: 100014, guid: 5332791ebce075d4a9e56f4581e7fb47, type: 3}
   deathEffectDuration: 4
 --- !u!114 &-1188651830323582717
@@ -218,7 +218,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97d99a39ee33296498af7289105dd895, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
-  damageValue: 10
+  damageValue: 5
 --- !u!23 &3001139361039094222
 MeshRenderer:
   m_ObjectHideFlags: 0
