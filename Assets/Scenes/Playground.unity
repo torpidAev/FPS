@@ -975,15 +975,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 0d11dfd19644e3c4f983e8a9529dedb6, type: 2}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalScale.x
-      value: 130
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalScale.y
-      value: 129.99998
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalScale.z
-      value: 129.99998
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -991,19 +991,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.05400002
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.5050001
+      value: 0.57
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071067
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: -0.00000004470348
       objectReference: {fileID: 0}
     - target: {fileID: 1319780002673498444, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       propertyPath: m_LocalRotation.y
@@ -1037,6 +1037,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Weapons
       objectReference: {fileID: 0}
+    - target: {fileID: 5746512550192624922, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 20473a8148582ea48a32fa9d555a2893, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1047,6 +1051,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1809070767052473334, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 163189736}
+    - targetCorrespondingSourceObject: {fileID: 1809070767052473334, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 163189737}
   m_SourcePrefab: {fileID: 100100000, guid: 2df3511487cc6e149b5a1353da232ec4, type: 3}
 --- !u!1 &156570028
 GameObject:
@@ -1205,6 +1212,28 @@ MonoBehaviour:
   ammoType: 0
   MuzzleFlashPrefab: {fileID: 100006, guid: 30b4cc2728d8cec499fad63ba93785a4, type: 3}
   MuzzleFlashDuration: 0.1
+--- !u!95 &163189737
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163189732}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e934dc6af7a6e004d96c4ab309b3dbb6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &225530910
 GameObject:
   m_ObjectHideFlags: 0
@@ -5066,7 +5095,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 9f35280ad1783b04cab6beef9f280f25, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: b930bccc406d90049a030e5311f27643, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &833801164
 Transform:
@@ -7618,8 +7647,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1081950777}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0.00022477626, y: -0.01171, z: 0.00071}
+  m_LocalRotation: {x: -0.000000029802319, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.00022482872, y: 0.066, z: 1.21}
   m_LocalScale: {x: 0.01, y: 0.010000002, z: 0.010000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9592,10 +9621,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 450}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -16976,6 +17005,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -3110075133317039944, guid: 02ceceb8e4945124da5aee6f39ba73db, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: -2922120290374380053, guid: 02ceceb8e4945124da5aee6f39ba73db, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -18876,13 +18909,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5393215578589016640, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5393215578589016642, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_Name
       value: Body
       objectReference: {fileID: 0}
     - target: {fileID: 5393215578589016642, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5393215578589016642, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_TagString
@@ -18904,6 +18941,10 @@ PrefabInstance:
       propertyPath: SprintSpeed
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: weaponAnimator
+      value: 
+      objectReference: {fileID: 163189737}
     - target: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_Name
       value: Player
@@ -19020,7 +19061,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   hitPoints: 100
-  currentHealth: 0
+  currentHealth: 100
   healthBar: {fileID: 1365546134}
 --- !u!114 &5393215579111688483
 MonoBehaviour:

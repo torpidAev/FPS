@@ -8,18 +8,12 @@ public class EnemyDamage : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            other.GetComponent<PlayerHealth>().TakeDamage(damageValue);
-        }
-    }
-    
-    void Start()
-    {
-        
-    }
+            PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
 
-  
-    void Update()
-    {
-        
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(damageValue);
+            }
+        }
     }
 }

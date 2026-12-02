@@ -11,6 +11,7 @@ namespace StarterAssets
 #endif
 	public class FirstPersonController : MonoBehaviour
 	{
+		public Animator weaponAnimator;
 		[Header("Player")]
 		[Tooltip("Move speed of the character in m/s")]
 		public float MoveSpeed = 4.0f;
@@ -196,7 +197,20 @@ namespace StarterAssets
 
 			// move the player
 			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
-		}
+
+            if (weaponAnimator != null)
+            {
+                Vector3 horizontalVelocity = new Vector3(
+                    _controller.velocity.x,
+                    0f,
+                    _controller.velocity.z
+                );
+
+                bool isMoving = horizontalVelocity.sqrMagnitude > 0.01f && Grounded;
+
+                weaponAnimator.SetBool("IsMoving", isMoving);
+            }
+        }
 
 		private void JumpAndGravity()
 		{
