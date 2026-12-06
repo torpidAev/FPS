@@ -15,6 +15,7 @@ public class WeaponFire : MonoBehaviour
 
     [SerializeField] private GameObject MuzzleFlashPrefab;
     [SerializeField] private float MuzzleFlashDuration = 0.2f;
+    [SerializeField] private Transform Muzzle;
 
     private float NextFireTime = 0f;
 
@@ -56,12 +57,12 @@ public class WeaponFire : MonoBehaviour
 
     private void SpawnMuzzleFlash()
     {
-        if (MuzzleFlashPrefab != null && FirePoint != null)
+        if (MuzzleFlashPrefab != null && Muzzle != null)
         {
             GameObject muzzleFlash = Instantiate(
                 MuzzleFlashPrefab,
-                FirePoint.position,
-                FirePoint.rotation
+                Muzzle.position,
+                Muzzle.rotation
             );
 
             Destroy(muzzleFlash, MuzzleFlashDuration);
