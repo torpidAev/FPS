@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,23 +6,41 @@ public class VisionDiminish : MonoBehaviour
 {
     public Image vignette;
 
-    public float darkenTime = 120f;
-    public float maxDarkness = 0.95f;
-    public float recoverySpeed = 1.5f;
+    public float darkenTime = 60f;
+    public float maxDarkness = 1f;
+
+    public float recoverySpeed = 2f;
+
     private float darknessTimer = 0f;
     private float currentAlpha = 0f;
-    void Start()
-    {
-
-    }
+    private bool recovering = false;
 
     void Update()
     {
-        darknessTimer += Time.deltaTime;
+        if (recovering)
+        {
+            currentAlpha = Mathf.MoveTowards(
+                currentAlpha,
+                0f,
+                recoverySpeed * Time.deltaTime
+            );
 
-        float targetAlpha = Mathf.Clamp01(darknessTimer / darkenTime) * maxDarkness;
+            if (currentAlpha <= 0f)
+            {
+                recovering = false;
+                darknessTimer = 0f;
+            }
+        }
+        else
+        {
+            darknessTimer += Time.deltaTime;
 
-        currentAlpha = Mathf.MoveTowards(currentAlpha, targetAlpha, recoverySpeed * Time.deltaTime);
+            currentAlpha = Mathf.MoveTowards(
+                currentAlpha,
+                Mathf.Clamp01(darknessTimer / darkenTime) * maxDarkness,
+                0.5f * Time.deltaTime
+            );
+        }
 
         Color color = vignette.color;
         color.a = currentAlpha;
@@ -30,6 +49,6 @@ public class VisionDiminish : MonoBehaviour
 
     public void RestoreVision()
     {
-        darkenTime = 0f;
+        recovering = true;
     }
 }
