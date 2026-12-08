@@ -7,7 +7,17 @@ public class GameMenus : MonoBehaviour
 
     public void Play()
     {
-        SceneManager.LoadScene(gameSceneName);
+        SceneManager.LoadScene("Playground");
+    }
+
+    public void LoadCredits()
+    {
+        SceneManager.LoadScene("Credits");
+    }
+
+    public void Return()
+    {
+        SceneManager.LoadScene("StartMenu");
     }
 
     public void Quit()

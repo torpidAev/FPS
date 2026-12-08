@@ -48,7 +48,7 @@ public class PlayerHealth : MonoBehaviour
                 playerColl.enabled = false;
             }
 
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene("Defeat");
         }
     }
 }

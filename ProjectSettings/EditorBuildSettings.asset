@@ -11,6 +11,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Playground.unity
     guid: 707acc8dffb72b144bb1ffbe1c965f3d
+  - enabled: 1
+    path: Assets/Scenes/Credits.unity
+    guid: 8b8656ffde9df71499468da6cb62d6c8
+  - enabled: 1
+    path: Assets/Scenes/Victory.unity
+    guid: f5fab5b6242e873458316322caf2d60d
+  - enabled: 1
+    path: Assets/Scenes/Defeat.unity
+    guid: dcabfa40dcaa81c4380f347c43587583
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
