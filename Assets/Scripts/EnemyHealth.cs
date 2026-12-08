@@ -8,6 +8,7 @@ public class EnemyHealth : MonoBehaviour
 
     bool isDead = false;
     Collider enemyColl;
+    EnemyDrop enemyDrop;
 
     public void  TakeDamage(float damageAmount)
     {
@@ -17,6 +18,7 @@ public class EnemyHealth : MonoBehaviour
     void Awake()
     {
         enemyColl = GetComponent<Collider>();
+        enemyDrop = GetComponent<EnemyDrop>();
     }
 
     public bool IsDead()
@@ -31,6 +33,10 @@ public class EnemyHealth : MonoBehaviour
             isDead = true;
             enemyColl.enabled = false;
             SpawnDeathEffect();
+            if (enemyDrop != null)
+            {
+                enemyDrop.DropLoot();
+            }
             Destroy(gameObject);
         }
     }
