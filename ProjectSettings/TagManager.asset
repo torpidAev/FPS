@@ -11,6 +11,7 @@ TagManager:
   - Weapons
   - Boss
   - Environment
+  - PatrolZone
   layers:
   - Default
   - TransparentFX
