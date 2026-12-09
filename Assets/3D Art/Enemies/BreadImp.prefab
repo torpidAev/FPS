@@ -284,5 +284,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
   itemPrefab: {fileID: 2165726427847339371, guid: 52f4718de5281d64eb858a09e36f778d, type: 3}
-  dropChance: 70
+  dropChance: 50
   spawnHeight: 2

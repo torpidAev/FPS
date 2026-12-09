@@ -17,6 +17,7 @@ public class WeaponFire : MonoBehaviour
     [SerializeField] private GameObject MuzzleFlashPrefab;
     [SerializeField] private float MuzzleFlashDuration = 0.2f;
     [SerializeField] private Transform Muzzle;
+    [SerializeField] private Animator weaponAnimator;
 
     private float NextFireTime = 0f;
 
@@ -48,6 +49,13 @@ public class WeaponFire : MonoBehaviour
         if (HoldToShoot && shootAction != null && shootAction.IsPressed())
         {
             Shoot();
+        }
+
+        if (weaponAnimator != null)
+        {
+            bool isShooting = HoldToShoot && shootAction != null && shootAction.IsPressed() && ammo != null && ammo.GetCurrentAmmo(ammoType) > 0;
+
+            weaponAnimator.SetBool("IsShooting", isShooting);
         }
     }
 
@@ -121,5 +129,7 @@ public class WeaponFire : MonoBehaviour
     {
         if (shootAction != null)
             shootAction.started -= OnAttackButtonPressed;
+
+        if (weaponAnimator != null) weaponAnimator.SetBool("IsShooting", false);
     }
 }

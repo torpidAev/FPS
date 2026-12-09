@@ -227,7 +227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97d99a39ee33296498af7289105dd895, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
-  damageValue: 20
+  damageValue: 10
 --- !u!23 &-1837120722093233044
 MeshRenderer:
   m_ObjectHideFlags: 0
