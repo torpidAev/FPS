@@ -8,6 +8,7 @@ public class BossHealth : MonoBehaviour
 
     public Slider healthBar;
 
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -31,6 +32,7 @@ public class BossHealth : MonoBehaviour
 
     void Die()
     {
+        EnemyCounter.Instance.BossDefeated();
         Destroy(gameObject);
     }
 }

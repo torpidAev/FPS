@@ -32,6 +32,12 @@ public class PlayerHealth : MonoBehaviour
         healthBar.value = currentHealth;
     }
 
+    public void Heal(float healValue)
+    {
+        currentHealth += healValue;
+        healthBar.value = currentHealth;
+    }
+
     public bool IsDead()
     {
         return isDead;

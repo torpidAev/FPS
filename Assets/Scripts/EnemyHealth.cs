@@ -10,6 +10,8 @@ public class EnemyHealth : MonoBehaviour
     Collider enemyColl;
     EnemyDrop enemyDrop;
 
+
+
     public void  TakeDamage(float damageAmount)
     {
         hitPoints -= damageAmount;
