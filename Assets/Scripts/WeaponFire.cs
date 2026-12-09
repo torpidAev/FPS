@@ -9,6 +9,7 @@ public class WeaponFire : MonoBehaviour
     [SerializeField] private GameObject BulletPrefab;
     [SerializeField] private float FireRate = 0.5f;
     [SerializeField] private bool HoldToShoot = false;
+    [SerializeField] private AudioClip ShotSFX;
 
     [SerializeField] private AmmoType ammoType;
     private Ammo ammo;
@@ -21,9 +22,12 @@ public class WeaponFire : MonoBehaviour
 
     private InputAction shootAction;
 
+    private AudioSource audioSource;
+
     private void Awake()
     {
         ammo = GetComponentInParent<Ammo>();
+        audioSource = GetComponent<AudioSource>();
 
         if (ammo == null)
         {
@@ -104,6 +108,11 @@ public class WeaponFire : MonoBehaviour
         }
 
         SpawnMuzzleFlash();
+
+        if (ShotSFX != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(ShotSFX);
+        }
 
         ammo.ReduceCurrentAmmo(ammoType);
     }
