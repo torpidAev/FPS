@@ -17488,6 +17488,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.17
       objectReference: {fileID: 0}
+    - target: {fileID: -5603568263708238521, guid: 02ceceb8e4945124da5aee6f39ba73db, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 02ceceb8e4945124da5aee6f39ba73db, type: 3}
       propertyPath: m_CastShadows
       value: 1
