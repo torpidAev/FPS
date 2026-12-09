@@ -6,6 +6,8 @@ public class BossPatrol : MonoBehaviour
     public float patrolRadius = 0f;
     public float waitTime = 0f;
 
+    public BoxCollider patrolArea;
+
     private NavMeshAgent agent;
     private float waitTimer;
     void Start()
@@ -33,14 +35,17 @@ public class BossPatrol : MonoBehaviour
 
     void SetRandomDestination()
     {
-        Vector3 randomDirection =
-            Random.insideUnitSphere * patrolRadius;
+        Bounds bounds = patrolArea.bounds;
 
-        randomDirection += transform.position;
+        Vector3 randomPosition = new Vector3(
+            Random.Range(bounds.min.x, bounds.max.x),
+            transform.position.y,
+            Random.Range(bounds.min.z, bounds.max.z)
+        );
 
         NavMeshHit hit;
 
-        if (NavMesh.SamplePosition(randomDirection, out hit, patrolRadius, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(randomPosition, out hit, 5f, NavMesh.AllAreas))
         {
             agent.SetDestination(hit.position);
         }
